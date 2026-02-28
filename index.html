@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Ramesh Dolas | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0f0f1b;
+    --text:#ffffff;
+    --card:rgba(255,255,255,0.05);
+    --accent:#00f7ff;
+}
+
+.light-mode{
+    --bg:#f4f4f4;
+    --text:#111;
+    --card:rgba(0,0,0,0.05);
+    --accent:#0066ff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.5s;
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+}
+
+/* Particles Canvas */
+#particles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,0.4);
+    z-index:1000;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--text);
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--accent);
+}
+
+/* Hamburger */
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.menu-toggle span{
+    height:3px;
+    width:25px;
+    background:var(--text);
+    margin:4px 0;
+    transition:0.4s;
+}
+
+/* Hero */
+header{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    animation:fadeIn 1.5s ease-in;
+}
+
+header h1{
+    font-size:48px;
+    color:var(--accent);
+}
+
+/* Sections */
+section{
+    padding:100px 10%;
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card{
+    background:var(--card);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    transition:transform 0.2s ease;
+    transform-style:preserve-3d;
+}
+
+
+/* Skills Progress */
+.skill{
+    margin-bottom:15px;
+}
+
+.skill-bar{
+    width:0;
+    height:8px;
+    background:var(--accent);
+    border-radius:10px;
+    transition:2s;
+}
+
+/* Button */
+.btn{
+    padding:10px 25px;
+    background:var(--accent);
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    nav ul{
+        position:absolute;
+        top:70px;
+        right:0;
+        flex-direction:column;
+        background:var(--bg);
+        width:200px;
+        display:none;
+        padding:20px;
+    }
+    nav ul.active{
+        display:flex;
+    }
+    .menu-toggle{
+        display:flex;
+    }
+}
+
+/* Fade animation */
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+}
+/* Preloader */
+#preloader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#0f0f1b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    flex-direction:column;
+}
+
+.loader-text{
+    font-size:28px;
+    color:#00f7ff;
+    animation: pulse 1.5s infinite;
+    letter-spacing:2px;
+}
+
+@keyframes pulse{
+    0%{opacity:0.5; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.1);}
+    100%{opacity:0.5; transform:scale(1);}
+}
+/* Parallax Background */
+.parallax{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.layer{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-repeat:no-repeat;
+    background-size:cover;
+}
+
+.layer-back{
+    background: radial-gradient(circle at 20% 30%, #1a1a40, transparent 60%);
+}
+
+.layer-middle{
+    background: radial-gradient(circle at 80% 70%, #00f7ff33, transparent 60%);
+}
+
+.layer-front{
+    background: radial-gradient(circle at 50% 50%, #0066ff22, transparent 60%);
+}
+
+
+/* Chatbot */
+#chatbot-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#00f7ff;
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:22px;
+    z-index:999;
+}
+
+#chatbot{
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    width:300px;
+    background:#111;
+    border-radius:15px;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 0 20px #00f7ff;
+}
+
+.chat-header{
+    background:#00f7ff;
+    padding:10px;
+    font-weight:bold;
+    color:#000;
+}
+
+.chat-body{
+    height:250px;
+    padding:10px;
+    overflow-y:auto;
+    font-size:14px;
+}
+
+.chat-input{
+    display:flex;
+}
+
+.chat-input input{
+    flex:1;
+    padding:8px;
+    border:none;
+    outline:none;
+}
+
+.chat-input button{
+    background:#00f7ff;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+    <!-- Preloader -->
+<div id="preloader">
+    <div class="loader-text">Rahul Ramesh Dolas</div>
+</div>
+
+
+<canvas id="particles"></canvas>
+<div class="parallax">
+    <div class="layer layer-back"></div>
+    <div class="layer layer-middle"></div>
+    <div class="layer layer-front"></div>
+</div>
+
+<nav>
+    <h3 style="color:var(--accent)">Rahul</h3>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;">
+        <button class="btn" onclick="toggleTheme()">🌙</button>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <h1>Rahul Ramesh Dolas</h1>
+    <p>B.E. Computer | 14 Years Experience</p>
+    <a href="resume.pdf" download>
+        <button class="btn">Download Resume</button>
+    </a>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>
+Experienced Computer Engineer with 14 years of expertise in C, C++, Java, SQL, and modern full-stack development using Node & React.
+Passionate about scalable systems, clean architecture, and building impactful digital solutions.
+</p>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="card">
+
+<div class="skill">Java<div class="skill-bar" data-width="90%"></div></div>
+<div class="skill">React<div class="skill-bar" data-width="85%"></div></div>
+<div class="skill">Node.js<div class="skill-bar" data-width="80%"></div></div>
+<div class="skill">SQL<div class="skill-bar" data-width="88%"></div></div>
+<div class="skill">C / C++<div class="skill-bar" data-width="75%"></div></div>
+
+</div>
+</section>
+
+<!-- Chatbot Button -->
+<div id="chatbot-btn">💬</div>
+
+<!-- Chatbot Box -->
+<div id="chatbot">
+    <div class="chat-header">AI Assistant</div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="card">
+<p>📞 7588615161</p>
+<p>📧 rahuldolas01@gmail.com</p>
+</div>
+</section>
+
+<footer>
+© 2026 Rahul Ramesh Dolas
+</footer>
+
+<script>
+
+/* Theme Toggle */
+function toggleTheme(){
+    document.body.classList.toggle("light-mode");
+}
+
+/* Mobile Menu */
+function toggleMenu(){
+    document.querySelector("nav ul").classList.toggle("active");
+}
+
+/* Scroll Animation */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+    sections.forEach(sec=>{
+        if(sec.getBoundingClientRect().top < window.innerHeight - 100){
+            sec.classList.add("show");
+        }
+    });
+});
+
+/* Skill Animation */
+const skillBars = document.querySelectorAll(".skill-bar");
+window.addEventListener("scroll",()=>{
+    skillBars.forEach(bar=>{
+        if(bar.getBoundingClientRect().top < window.innerHeight){
+            bar.style.width = bar.getAttribute("data-width");
+        }
+    });
+});
+
+/* Animated Background Particles */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+for(let i=0;i<80;i++){
+    particlesArray.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*3,
+        speedX:(Math.random()-0.5),
+        speedY:(Math.random()-0.5)
+    });
+}
+
+function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{
+        ctx.fillStyle="#00f7ff";
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+        p.x+=p.speedX;
+        p.y+=p.speedY;
+        if(p.x<0||p.x>canvas.width) p.speedX*=-1;
+        if(p.y<0||p.y>canvas.height) p.speedY*=-1;
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* Preloader Hide */
+window.addEventListener("load", function(){
+    document.getElementById("preloader").style.display = "none";
+});
+
+/* 3D Tilt Effect */
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = -(y - centerY) / 15;
+        const rotateY = (x - centerX) / 15;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0) rotateY(0)";
+    });
+});
+/* 3D Parallax Scroll Effect */
+window.addEventListener("scroll", function(){
+    const scrollY = window.scrollY;
+
+    document.querySelector(".layer-back").style.transform =
+        `translateY(${scrollY * 0.2}px)`;
+
+    document.querySelector(".layer-middle").style.transform =
+        `translateY(${scrollY * 0.4}px)`;
+
+    document.querySelector(".layer-front").style.transform =
+        `translateY(${scrollY * 0.6}px)`;
+});
+
+
+/* Chatbot Toggle */
+document.getElementById("chatbot-btn").onclick = function(){
+    const bot = document.getElementById("chatbot");
+    bot.style.display = bot.style.display === "flex" ? "none" : "flex";
+}
+
+/* Simple AI Responses */
+function sendMessage(){
+    const input = document.getElementById("user-input");
+    const chatBody = document.getElementById("chat-body");
+    const message = input.value.trim();
+    if(message === "") return;
+
+    chatBody.innerHTML += `<p><strong>You:</strong> ${message}</p>`;
+
+    let response = "I'm here to assist you!";
+
+    if(message.toLowerCase().includes("experience")){
+        response = "Rahul has 14 years of professional experience in software development.";
+    }
+    else if(message.toLowerCase().includes("skills")){
+        response = "Rahul is skilled in C, C++, Java, SQL, HTML, CSS, JavaScript, Node, React, Git and GitHub.";
+    }
+    else if(message.toLowerCase().includes("contact")){
+        response = "You can contact Rahul at 7588615161 or rahuldolas01@gmail.com.";
+    }
+
+    setTimeout(()=>{
+        chatBody.innerHTML += `<p><strong>AI:</strong> ${response}</p>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+    },500);
+
+    input.value="";
+}
+
+
+
+</script>
+
+</body>
+</html>
